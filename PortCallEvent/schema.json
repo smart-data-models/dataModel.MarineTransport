@@ -30,7 +30,6 @@
         },
         "eventContext": {
           "type": "string",
-          "$ref": "#/definitions/IEventContext",
           "description": "Property. EventContext is a key-value object in which users are allowed to put custom keys for any purposes. The following keys have pre-defined meanings within the spec. Keys in this object are always optional"
         },
         "eventTime": {
