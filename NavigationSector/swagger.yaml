@@ -1,52 +1,125 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-#
-
-
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.MarineTransport/NavigationSector/swagger.yaml
+info:
+  title: NavigationSector
+  description: This data model describes a navigation sector in a port, including geographic boundaries and operational details
+  version: 0.0.1
+externalDocs:
+  description: NavigationSector data model
+  url: https://github.com/smart-data-models/dataModel.MarineTransport/tree/master/NavigationSector
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getNavigationSectorEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - NavigationSector
+      responses:
+        '200':
+          description: OK
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/NavigationSector'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.MarineTransport/NavigationSector/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:NavigationSector:urn:mrn:eshuv:facilities:navigationsector:id:10
+                    type: NavigationSector
+                    portCode: ESVLC
+                    navigationSector: S95
+                    navigationArea: AEXT
+                    rank: 1
+                    sectorType: AEXT
+                    minProbe: 99.0
+                    minProbeDate: '2022-01-01T00:00:00'
+                    remarks: Monoboya de crudo
+                    location:
+                      type: Polygon
+                      coordinates:
+                      - - - -3.70379
+                          - 40.416775
+                        - - -3.70379
+                          - 40.426775
+                        - - -3.69379
+                          - 40.426775
+                        - - -3.69379
+                          - 40.416775
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Ports/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.MarineTransport/NavigationSector/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:NavigationSector:urn:mrn:eshuv:facilities:navigationsector:id:10
+                    type: NavigationSector
+                    portCode:
+                      type: Property
+                      value: ESVLC
+                    navigationSector:
+                      type: Property
+                      value: S95
+                    navigationArea:
+                      type: Property
+                      value: AEXT
+                    rank:
+                      type: Property
+                      value: 1
+                    sectorType:
+                      type: Property
+                      value: AEXT
+                    minProbe:
+                      type: Property
+                      value: 99.0
+                    minProbeDate:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2022-01-01T00:00:00'
+                    remarks:
+                      type: Property
+                      value: Monoboya de crudo
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Polygon
+                        coordinates:
+                        - - - -3.70379
+                            - 40.416775
+                          - - -3.70379
+                            - 40.426775
+                          - - -3.69379
+                            - 40.426775
+                          - - -3.69379
+                            - 40.416775
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Ports/master/context.jsonld
 components:
   schemas:
     NavigationSector:
-      $ref: "https://smart-data-models.github.io/dataModel.MarineTransport/NavigationSector/model.yaml#NavigationSector"
-info:
-  description: |
-    This data model describes a navigation sector in a port, including geographic boundaries and operational details
-  title: NavigationSector
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - NavigationSector
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.MarineTransport/NavigationSector/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.MarineTransport/NavigationSector/examples/example-normalized.jsonld"
-          description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+      $ref: https://smart-data-models.github.io/dataModel.MarineTransport/NavigationSector/model.yaml#/NavigationSector

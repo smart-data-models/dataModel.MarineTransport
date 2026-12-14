@@ -1,52 +1,137 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-#
-
-
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.MarineTransport/Company/swagger.yaml
+info:
+  title: Company
+  description: This data model describes a company in a port
+  version: 0.0.1
+externalDocs:
+  description: Company data model
+  url: https://github.com/smart-data-models/dataModel.MarineTransport/tree/master/Company
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getCompanyEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - Company
+      responses:
+        '200':
+          description: OK
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/Company'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.MarineTransport/Company/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Company:urn:mrn:eshuv:pcs:company:cif:B90244585
+                    type: Company
+                    dataProvider: PCS/other
+                    legalCode: B90244585
+                    registeredName: BERGE Maritima SL
+                    alias: BERGE
+                    entityType: Consignee
+                    address:
+                      streetAddress: Avda Sociedad colombina Onubense
+                      addressLocality: Huelva
+                      addressRegion: Andalucía
+                      addressCountry: ES
+                      postalCode: '21300'
+                      streetNr: S/N
+                    email: berge@puertohuelva.es
+                    telephone: '900252526'
+                    active: true
+                    admissionDate: '2024-12-01T00:00:00'
+                    licenses:
+                    - - Suministro de combustible a buques mediante camión
+                      - SC-013
+                    - - SCM-003
+                      - Suministro de combustible a maquinaria mediante camión
+                    - - MAR-23
+                      - MarpolAnnex1
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Ports/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.MarineTransport/Company/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Company:urn:mrn:eshuv:pcs:company:cif:B90244585
+                    type: Company
+                    dataProvider:
+                      type: Property
+                      value: PCS/other
+                    legalCode:
+                      type: Property
+                      value: B90244585
+                    registeredName:
+                      type: Property
+                      value: BERGE Maritima SL
+                    alias:
+                      type: Property
+                      value: BERGE
+                    entityType:
+                      type: Property
+                      value: Consignee
+                    address:
+                      type: Property
+                      value:
+                        streetAddress: Avda Sociedad colombina Onubense
+                        addressLocality: Huelva
+                        addressRegion: Andalucía
+                        addressCountry: ES
+                        postalCode: '21300'
+                        streetNr: S/N
+                    email:
+                      type: Property
+                      value: berge@puertohuelva.es
+                    telephone:
+                      type: Property
+                      value: '900252526'
+                    active:
+                      type: Property
+                      value: true
+                    admissionDate:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2024-12-01T00:00:00'
+                    licenses:
+                      type: Property
+                      value:
+                      - - Suministro de combustible a buques mediante camión
+                        - SC-013
+                      - - SCM-003
+                        - Suministro de combustible a maquinaria mediante camión
+                      - - MAR-23
+                        - MarpolAnnex1
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Ports/master/context.jsonld
 components:
   schemas:
     Company:
-      $ref: "https://smart-data-models.github.io/dataModel.MarineTransport/Company/model.yaml#Company"
-info:
-  description: |
-    This data model describes a company in a port
-  title: Company
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - Company
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.MarineTransport/Company/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.MarineTransport/Company/examples/example-normalized.jsonld"
-          description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+      $ref: https://smart-data-models.github.io/dataModel.MarineTransport/Company/model.yaml#/Company

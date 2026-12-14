@@ -1,52 +1,277 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-#
-
-
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.MarineTransport/TrackedManeuver/swagger.yaml
+info:
+  title: TrackedManeuver
+  description: TrackedManoeuvre entity coming from Tracked (Operation Tracking System). Tracked maneuver. The entityId follows the pattern mrn:urn:eshuv:pdph:Tracked:type:attr:value, where type=Manoeuvre and attr=manoeuvreCode
+  version: 0.0.1
+externalDocs:
+  description: TrackedManeuver data model
+  url: https://github.com/smart-data-models/dataModel.MarineTransport/tree/master/TrackedManeuver
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getTrackedManeuverEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - TrackedManeuver
+      responses:
+        '200':
+          description: OK
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/TrackedManeuver'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.MarineTransport/TrackedManeuver/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:TrackedManeuver:mrn:urn:eshuv:pdph:sigo:sigomanoeuvre:manoeuvrecode:E11:22-M2
+                    type: TrackedManeuver
+                    observedDate: '2024-06-14T08:30:00Z'
+                    refPortCallId: urn:ngsi-ld:PortCallId:mrn:urn:eshuv:pdph:sigo:sigoportcall:stmregister:E36:24
+                    refTugServiceId: urn:ngsi-ld:TugServiceId:mrn:urn:eshuv:pdph:sigo:sigotugboat:name:examplename
+                    portCallCode: E36/24
+                    maneuverCode: E11/22-M2
+                    maneuverType: Atraque
+                    startDate: '2024-06-14T08:30:00Z'
+                    endDate: '2024-06-14T08:30:00Z'
+                    durationHours: 0.33
+                    observations: Observaciones de Maniobra ejemplo
+                    mooringFirstCableDate: '2024-06-14T08:30:00Z'
+                    mooringLocation: PANTALAN ERCROSS-ARAGONESAS
+                    mooringCablesNumber: 3
+                    mooringNoraysFrom: 4
+                    mooringNoraysTo: 6
+                    mooringSide: Babor
+                    mooringChangeLastCableDate: '2024-06-14T08:30:00Z'
+                    mooringChangeInitialLocation: REINA SOFIA
+                    mooringChangeFirstLandCableDate: '2024-06-14T08:30:00Z'
+                    mooringChangeLastLocation: MUELLE SUR
+                    mooringChangeCablesNumber: 2
+                    mooringChangeNoraysFrom: 1
+                    mooringChangeNoraysTo: 3
+                    mooringChangeSide: string
+                    undockingLastCableDate: '2024-06-14T08:30:00Z'
+                    undockingLocation: REINA SOFIA
+                    amendedOnMooringLocation: REINA SOFIA
+                    anchoringZone: string
+                    anchoringLocation:
+                      type: Point
+                      coordinates:
+                      - -6.3872
+                      - 36.02
+                    anchoringDate: '2024-06-14T08:30:00Z'
+                    anchoringAnchorUpDate: '2024-06-14T08:30:00Z'
+                    othersType: string
+                    othersZone: string
+                    othersLocation:
+                      type: Point
+                      coordinates:
+                      - -6.3872
+                      - 36.02
+                    pilotageEmbarkLocation: LEVANTE NORTE
+                    pilotageEmbarkDate: '2024-06-14T08:30:00Z'
+                    pilotageDisembarkLocation: LEVANTE SUR
+                    pilotageDisembarkDate: '2024-06-14T08:30:00Z'
+                    pilotagePilots: Carlos Bernal
+                    pilotageExempt: 'No'
+                    pilotageObservations: Observaciones de practicaje
+                    tugboatsNumber: 1
+                    tugboatsObservations: Observaciones de remolque
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Ports/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.MarineTransport/TrackedManeuver/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:TrackedManeuver:mrn:urn:eshuv:pdph:sigo:sigomanoeuvre:manoeuvrecode:E11:22-M2
+                    type: TrackedManeuver
+                    observedDate:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2024-06-14T08:30:00Z'
+                    refPortCallId:
+                      type: Relationship
+                      object: urn:ngsi-ld:PortCallId:mrn:urn:eshuv:pdph:sigo:sigoportcall:stmregister:E36:24
+                    refTugServiceId:
+                      type: Relationship
+                      object: urn:ngsi-ld:TugServiceId:mrn:urn:eshuv:pdph:sigo:sigotugboat:name:examplename
+                    portCallCode:
+                      type: Property
+                      value: E36/24
+                    maneuverCode:
+                      type: Property
+                      value: E11/22-M2
+                    maneuverType:
+                      type: Property
+                      value: Atraque
+                    startDate:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2024-06-14T08:30:00Z'
+                    endDate:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2024-06-14T08:30:00Z'
+                    durationHours:
+                      type: Property
+                      value: 0.33
+                    observations:
+                      type: Property
+                      value: Observaciones de Maniobra ejemplo
+                    mooringFirstCableDate:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2024-06-14T08:30:00Z'
+                    mooringLocation:
+                      type: Property
+                      value: PANTALAN ERCROSS-ARAGONESAS
+                    mooringCablesNumber:
+                      type: Property
+                      value: 3
+                    mooringNoraysFrom:
+                      type: Property
+                      value: 4
+                    mooringNoraysTo:
+                      type: Property
+                      value: 6
+                    mooringSide:
+                      type: Property
+                      value: Babor
+                    mooringChangeLastCableDate:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2024-06-14T08:30:00Z'
+                    mooringChangeInitialLocation:
+                      type: Property
+                      value: REINA SOFIA
+                    mooringChangeFirstLandCableDate:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2024-06-14T08:30:00Z'
+                    mooringChangeLastLocation:
+                      type: Property
+                      value: MUELLE SUR
+                    mooringChangeCablesNumber:
+                      type: Property
+                      value: 2
+                    mooringChangeNoraysFrom:
+                      type: Property
+                      value: 1
+                    mooringChangeNoraysTo:
+                      type: Property
+                      value: 3
+                    mooringChangeSide:
+                      type: Property
+                      value: string
+                    undockingLastCableDate:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2024-06-14T08:30:00Z'
+                    undockingLocation:
+                      type: Property
+                      value: REINA SOFIA
+                    amendedOnMooringLocation:
+                      type: Property
+                      value: REINA SOFIA
+                    anchoringZone:
+                      type: Property
+                      value: string
+                    anchoringLocation:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - -6.3872
+                        - 36.02
+                    anchoringDate:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2024-06-14T08:30:00Z'
+                    anchoringAnchorUpDate:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2024-06-14T08:30:00Z'
+                    othersType:
+                      type: Property
+                      value: string
+                    othersZone:
+                      type: Property
+                      value: string
+                    othersLocation:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - -6.3872
+                        - 36.02
+                    pilotageEmbarkLocation:
+                      type: Property
+                      value: LEVANTE NORTE
+                    pilotageEmbarkDate:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2024-06-14T08:30:00Z'
+                    pilotageDisembarkLocation:
+                      type: Property
+                      value: LEVANTE SUR
+                    pilotageDisembarkDate:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2024-06-14T08:30:00Z'
+                    pilotagePilots:
+                      type: Property
+                      value: Carlos Bernal
+                    pilotageExempt:
+                      type: Property
+                      value: 'No'
+                    pilotageObservations:
+                      type: Property
+                      value: Observaciones de practicaje
+                    tugboatsNumber:
+                      type: Property
+                      value: 1
+                    tugboatsObservations:
+                      type: Property
+                      value: Observaciones de remolque
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Ports/master/context.jsonld
 components:
   schemas:
     TrackedManeuver:
-      $ref: "https://smart-data-models.github.io/dataModel.MarineTransport/TrackedManeuver/model.yaml#TrackedManeuver"
-info:
-  description: |
-    TrackedManoeuvre entity coming from Tracked (Operation Tracking System). Tracked maneuver. The entityId follows the pattern mrn:urn:eshuv:pdph:Tracked:type:attr:value, where type=Manoeuvre and attr=manoeuvreCode
-  title: TrackedManeuver
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - TrackedManeuver
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.MarineTransport/TrackedManeuver/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.MarineTransport/TrackedManeuver/examples/example-normalized.jsonld"
-          description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+      $ref: https://smart-data-models.github.io/dataModel.MarineTransport/TrackedManeuver/model.yaml#/TrackedManeuver

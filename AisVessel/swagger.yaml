@@ -1,52 +1,291 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-#
-
-
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.MarineTransport/AisVessel/swagger.yaml
+info:
+  title: AisVessel
+  description: NGSI-LD schema for AisVessel entity, representing vessel AIS information from different AIS data-sources
+  version: 0.0.1
+externalDocs:
+  description: AisVessel data model
+  url: https://github.com/smart-data-models/dataModel.MarineTransport/tree/master/AisVessel
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getAisVesselEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - AisVessel
+      responses:
+        '200':
+          description: OK
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/AisVessel'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.MarineTransport/AisVessel/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:AisVessel:urn:mrn:eshuv:portcalls:aisvessel:mtid:11221
+                    type: AisVessel
+                    distanceTravelled: 200
+                    beam: 17.2
+                    callSign: PDSW
+                    courseOverGround: 48
+                    destination: MA MOH > ESHUV
+                    draught: 47
+                    dwt: 4995
+                    eta: '2025-11-08T20:00:00Z'
+                    flagCode: NL
+                    gt: 4703
+                    heading: 322
+                    imo: 9753832
+                    latitude: 37.104038
+                    loa: 108
+                    longitude: -6.859847
+                    maxSpeed: 12.3
+                    mmsi: 244994000
+                    navigationStatus: 1
+                    portCallNumber: ESHUV202501140
+                    speedOverGround: 0.1
+                    vesselName: BITUMA
+                    vesselRef: urn:mrn:eshuv:portcalls:mastervessel:id:8028
+                    dataProvider: MarineTraffic
+                    aisTypeSummary: Tanker
+                    averageSpeed: 11.2
+                    currentPortCountry: ES
+                    currentPortId: 20645
+                    currentPortName: HUELVA ANCH
+                    currentPortUnlocode: ESHUV
+                    distanceToGo: 0
+                    distanceToPort: 7.86
+                    dsrc: TERR
+                    etaCalculated: '2025-11-08T19:54:00Z'
+                    etaUpdatedAt: '2025-11-08T19:35:00Z'
+                    lastPortCountry: MA
+                    lastPortId: 811
+                    lastPortName: MOHAMMEDIA
+                    lastPortTime: '2025-11-08T01:41:00Z'
+                    lastPortUnlocode: MAMOH
+                    lfore: 86
+                    nextPortCountry: ES
+                    nextPortId: 1669
+                    nextPortName: HUELVA
+                    nextPortUnlocode: ESHUV
+                    rot: 0
+                    shipClass: HANDYSIZE
+                    shipCountry: Netherlands
+                    shipType: '80'
+                    utcSeconds: 21
+                    vesselInPort: true
+                    wleft: 2
+                    yearBuilt: 2016
+                    typeName: Oil/Chemical Tanker
+                    market: WET BULK
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Ports/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.MarineTransport/AisVessel/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:AisVessel:urn:mrn:eshuv:portcalls:aisvessel:mtid:11221
+                    type: AisVessel
+                    distanceTravelled:
+                      type: Property
+                      value: 200
+                    beam:
+                      type: Property
+                      value: 17.2
+                    callSign:
+                      type: Property
+                      value: PDSW
+                    courseOverGround:
+                      type: Property
+                      value: 48
+                    destination:
+                      type: Property
+                      value: MA MOH > ESHUV
+                    draught:
+                      type: Property
+                      value: 47
+                    dwt:
+                      type: Property
+                      value: 4995
+                    eta:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2025-11-08T20:00:00Z'
+                    flagCode:
+                      type: Property
+                      value: NL
+                    gt:
+                      type: Property
+                      value: 4703
+                    heading:
+                      type: Property
+                      value: 322
+                    imo:
+                      type: Property
+                      value: 9753832
+                    latitude:
+                      type: Property
+                      value: 37.104038
+                    loa:
+                      type: Property
+                      value: 108
+                    longitude:
+                      type: Property
+                      value: -6.859847
+                    maxSpeed:
+                      type: Property
+                      value: 12.3
+                    mmsi:
+                      type: Property
+                      value: 244994000
+                    navigationStatus:
+                      type: Property
+                      value: 1
+                    portCallNumber:
+                      type: Property
+                      value: ESHUV202501140
+                    speedOverGround:
+                      type: Property
+                      value: 0.1
+                    vesselName:
+                      type: Property
+                      value: BITUMA
+                    vesselRef:
+                      type: Property
+                      value: urn:mrn:eshuv:portcalls:mastervessel:id:8028
+                    dataProvider:
+                      type: Property
+                      value: MarineTraffic
+                    aisTypeSummary:
+                      type: Property
+                      value: Tanker
+                    averageSpeed:
+                      type: Property
+                      value: 11.2
+                    currentPortCountry:
+                      type: Property
+                      value: ES
+                    currentPortId:
+                      type: Property
+                      value: 20645
+                    currentPortName:
+                      type: Property
+                      value: HUELVA ANCH
+                    currentPortUnlocode:
+                      type: Property
+                      value: ESHUV
+                    distanceToGo:
+                      type: Property
+                      value: 0
+                    distanceToPort:
+                      type: Property
+                      value: 7.86
+                    dsrc:
+                      type: Property
+                      value: TERR
+                    etaCalculated:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2025-11-08T19:54:00Z'
+                    etaUpdatedAt:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2025-11-08T19:35:00Z'
+                    lastPortCountry:
+                      type: Property
+                      value: MA
+                    lastPortId:
+                      type: Property
+                      value: 811
+                    lastPortName:
+                      type: Property
+                      value: MOHAMMEDIA
+                    lastPortTime:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2025-11-08T01:41:00Z'
+                    lastPortUnlocode:
+                      type: Property
+                      value: MAMOH
+                    lfore:
+                      type: Property
+                      value: 86
+                    nextPortCountry:
+                      type: Property
+                      value: ES
+                    nextPortId:
+                      type: Property
+                      value: 1669
+                    nextPortName:
+                      type: Property
+                      value: HUELVA
+                    nextPortUnlocode:
+                      type: Property
+                      value: ESHUV
+                    rot:
+                      type: Property
+                      value: 0
+                    shipClass:
+                      type: Property
+                      value: HANDYSIZE
+                    shipCountry:
+                      type: Property
+                      value: Netherlands
+                    shipType:
+                      type: Property
+                      value: '80'
+                    utcSeconds:
+                      type: Property
+                      value: 21
+                    vesselInPort:
+                      type: Property
+                      value: true
+                    wleft:
+                      type: Property
+                      value: 2
+                    yearBuilt:
+                      type: Property
+                      value: 2016
+                    typeName:
+                      type: Property
+                      value: Oil/Chemical Tanker
+                    market:
+                      type: Property
+                      value: WET BULK
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Ports/master/context.jsonld
 components:
   schemas:
     AisVessel:
-      $ref: "https://smart-data-models.github.io/dataModel.MarineTransport/AisVessel/model.yaml#AisVessel"
-info:
-  description: |
-    NGSI-LD schema for AisVessel entity, representing vessel AIS information from different AIS data-sources
-  title: AisVessel
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - AisVessel
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.MarineTransport/AisVessel/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.MarineTransport/AisVessel/examples/example-normalized.jsonld"
-          description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+      $ref: https://smart-data-models.github.io/dataModel.MarineTransport/AisVessel/model.yaml#/AisVessel
