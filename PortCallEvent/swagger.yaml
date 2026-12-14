@@ -1,0 +1,115 @@
+---
+# Copyleft (c) 2022 Contributors to Smart Data Models initiative
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.MarineTransport/PortCallEvent/swagger.yaml
+info:
+  title: PortCallEvent
+  description: 'The data model is intended to provide information the events during the PortCall as defined by the international task force Port Call Optimization https://portcalloptimization.org/. It allows to represent almost all events that occur during a PortCall in a simple way. For each event, a context information can be added to inform of simple facts of the event, but the events must have public information only because they are created to improve the works of port community and each event will be sent to all stakeholders. Suggested format: urn:mrn:<oid>:portcalls:portcallevent:id:9999 x. '
+  version: 0.0.1
+externalDocs:
+  description: PortCallEvent data model
+  url: https://github.com/smart-data-models/dataModel.MarineTransport/tree/master/PortCallEvent
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getPortCallEventEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - PortCallEvent
+      responses:
+        '200':
+          description: OK
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/PortCallEvent'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.MarineTransport/PortCallEvent/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:PortCallEvent:urn:mrn:eshuv:portcalls:portcallevent:id:ESHUV202501356_975106748
+                    type: PortCallEvent
+                    version: '1.0'
+                    eventContext: imo:9416874;waypointAreaId:ESHUV_5MN;vesselImo:9416874;vesselName:SPABUNKER SESENTA
+                    portCallNumber: ESHUV202501356
+                    eventType: waypoint.atd.ais
+                    locationType: PORT
+                    latitude: 37.15013333333333
+                    longitude: -6.880883333333333
+                    source: digital-twin
+                    eventTime: '2025-12-06T16:41:11Z'
+                    portCallId: ESHUV202501356
+                    recordTime: '2025-12-06T16:41:23Z'
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Ports/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.MarineTransport/PortCallEvent/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:PortCallEvent:urn:mrn:eshuv:portcalls:portcallevent:id:ESHUV202501356_975106748
+                    type: PortCallEvent
+                    version:
+                      type: Property
+                      value: '1.0'
+                    eventContext:
+                      type: Property
+                      value: imo:9416874;waypointAreaId:ESHUV_5MN;vesselImo:9416874;vesselName:SPABUNKER SESENTA
+                    portCallNumber:
+                      type: Property
+                      value: ESHUV202501356
+                    eventType:
+                      type: Property
+                      value: waypoint.atd.ais
+                    locationType:
+                      type: Property
+                      value: PORT
+                    latitude:
+                      type: Property
+                      value: 37.15013333333333
+                    longitude:
+                      type: Property
+                      value: -6.880883333333333
+                    source:
+                      type: Property
+                      value: digital-twin
+                    eventTime:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2025-12-06T16:41:11Z'
+                    portCallId:
+                      type: Property
+                      value: ESHUV202501356
+                    recordTime:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2025-12-06T16:41:23Z'
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Ports/master/context.jsonld
+components:
+  schemas:
+    PortCallEvent:
+      $ref: https://smart-data-models.github.io/dataModel.MarineTransport/PortCallEvent/model.yaml#/PortCallEvent

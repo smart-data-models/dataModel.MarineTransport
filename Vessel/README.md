@@ -7,7 +7,7 @@ Version: 0.1.1
 The data model is intended to provide information about vessels. It allows to represent the properties of each vessel: static and dynamic information
 ### Specification
 
-Link to the [interactive specification](https://swagger.lab.fiware.org/?url=https://smart-data-models.github.io/dataModel.MarineTransport/Vessel/swagger.yaml)
+Link to the [interactive specification](https://smart-data-models.github.io/data-models/swagger-viewer/?url=https://smart-data-models.github.io/dataModel.MarineTransport/Vessel/swagger.yaml)
 
 Link to the [specification](https://github.com/smart-data-models/dataModel.MarineTransport/blob/master/Vessel/doc/spec.md)
 

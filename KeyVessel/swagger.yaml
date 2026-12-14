@@ -1,52 +1,159 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-#
-
-
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.MarineTransport/KeyVessel/swagger.yaml
+info:
+  title: KeyVessel
+  description: 'The data model is intended to provide information about key vessels that a port community must focus his work on next days. It allows to represent the properties of each vessel: static and dynamic information'
+  version: 0.0.1
+externalDocs:
+  description: KeyVessel data model
+  url: https://github.com/smart-data-models/dataModel.MarineTransport/tree/master/KeyVessel
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getKeyVesselEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - KeyVessel
+      responses:
+        '200':
+          description: OK
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/KeyVessel'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.MarineTransport/KeyVessel/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:KeyVessel:urn:mrn:eshuv:portcalls:portcallvessel:id:1234
+                    type: KeyVessel
+                    vesselRef: urn:mrn:eshuv:portcalls:mastervessel:imo:9863637
+                    imo: 9863637
+                    mmsi: 210049000
+                    callSign: 5BPC3
+                    flagCode: ES
+                    vesselName: ELEANOR R.
+                    portCode: ESHUV
+                    lastPortCode: ESPMI
+                    nextPortCode: ESVLC
+                    portCallNumber: ESHUV202401233
+                    portCallRef: urn:mrn:eshuv:portcalls:portcall:code:1233
+                    dataProvider: AIS
+                    latitude: 37.2614
+                    longitude: -6.9447
+                    speedOverGround: 11.3
+                    courseOverGround: 122
+                    navigationStatus: 4
+                    observedDate: '2024-07-01T03:11:32Z'
+                    modifiedDate: '2024-07-01T03:07:12Z'
+                    createdDate: '2023-06-03T07:00:00Z'
+                    deletedDate: '2024-07-01T03:07:12Z'
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Ports/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.MarineTransport/KeyVessel/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:KeyVessel:urn:mrn:eshuv:portcalls:portcallvessel:id:1234
+                    type: KeyVessel
+                    vesselRef:
+                      type: Property
+                      value: urn:mrn:eshuv:portcalls:mastervessel:imo:9863637
+                    imo:
+                      type: Property
+                      value: 9863637
+                    mmsi:
+                      type: Property
+                      value: 210049000
+                    callSign:
+                      type: Property
+                      value: 5BPC3
+                    flagCode:
+                      type: Property
+                      value: ES
+                    vesselName:
+                      type: Property
+                      value: ELEANOR R.
+                    portCode:
+                      type: Property
+                      value: ESHUV
+                    lastPortCode:
+                      type: Property
+                      value: ESPMI
+                    nextPortCode:
+                      type: Property
+                      value: ESVLC
+                    portCallNumber:
+                      type: Property
+                      value: ESHUV202401233
+                    portCallRef:
+                      type: Property
+                      value: urn:mrn:eshuv:portcalls:portcall:code:1233
+                    dataProvider:
+                      type: Property
+                      value: AIS
+                    latitude:
+                      type: Property
+                      value: 37.2614
+                    longitude:
+                      type: Property
+                      value: -6.9447
+                    speedOverGround:
+                      type: Property
+                      value: 11.3
+                    courseOverGround:
+                      type: Property
+                      value: 122
+                    navigationStatus:
+                      type: Property
+                      value: 4
+                    observedDate:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2024-07-01T03:11:32Z'
+                    modifiedDate:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2024-07-01T03:07:12Z'
+                    createdDate:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2023-06-03T07:00:00Z'
+                    deletedDate:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2024-07-01T03:07:12Z'
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Ports/master/context.jsonld
 components:
   schemas:
     KeyVessel:
-      $ref: "https://smart-data-models.github.io/dataModel.MarineTransport/KeyVessel/model.yaml#KeyVessel"
-info:
-  description: |
-    The data model is intended to provide information about key vessels that a port community must focus his work on next days. It allows to represent the properties of each vessel: static and dynamic information
-  title: KeyVessel
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - KeyVessel
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.MarineTransport/KeyVessel/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.MarineTransport/KeyVessel/examples/example-normalized.jsonld"
-          description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+      $ref: https://smart-data-models.github.io/dataModel.MarineTransport/KeyVessel/model.yaml#/KeyVessel

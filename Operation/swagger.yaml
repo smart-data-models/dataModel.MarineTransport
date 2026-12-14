@@ -1,52 +1,151 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    Operation: 
-      $ref: "https://smart-data-models.github.io/dataModel.MarineTransport/Operation/model.yaml#/Operation"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.MarineTransport/Operation/swagger.yaml
 info:
-  description:  |
-    This data model is intended to provide information about commercial operations made in a stop of a ship during a PortCall (Berth entity). An Operation is defined as the activities related to commercial operations that take in place during the berth. Each Operation has an entity and some operations can be made in the same berth (docked or anchorage), and are distinguished by its sequence number on time (operationRank)
   title: Operation
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - Operation
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.MarineTransport/Operation/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.MarineTransport/Operation/examples/example-normalized.jsonld"
+  description: This data model is intended to provide information about commercial operations made in a stop of a ship during a PortCall (Berth entity). An Operation is defined as the activities related to commercial operations that take in place during the berth. Each Operation has an entity and some operations can be made in the same berth (docked or anchorage), and are distinguished by its sequence number on time (operationRank)
+  version: 0.0.1
+externalDocs:
+  description: Operation data model
+  url: https://github.com/smart-data-models/dataModel.MarineTransport/tree/master/Operation
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getOperationEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - Operation
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/Operation'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.MarineTransport/Operation/examples/example.jsonld'
+                  value:
+                  - id: urn:mrn:eshuv:portcalls:activity:id:40923
+                    type: Operation
+                    portCode: ESHUV
+                    year: 2023
+                    portCallNumber: ESHUV202300123
+                    portCallRef: urn:mrn:eshuv:portcalls:activity:id:941
+                    berthRef: urn:mrn:eshuv:portcalls:berth:id:1234
+                    stopRank: 2
+                    operationRank: 1
+                    ets: '2023-01-01T07:30:00'
+                    etc: '2023-01-01T07:30:00'
+                    operationTypeCode: ZE
+                    productCode: Z41
+                    amount: 120
+                    measureUnit: TEU
+                    maxWeightPerUnit: 23.3
+                    terminal: Muelle Sur
+                    position: Segunda linea granel
+                    remarks: Delayed 1h
+                    manipulationMeansCode: '3'
+                    manipulationMeansNumber: 2
+                    stevedoreRef: '1234'
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.MarineTransport/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.MarineTransport/Operation/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:mrn:eshuv:portcalls:activity:id:40923
+                    type: Operation
+                    portCode:
+                      type: Property
+                      value: ESHUV
+                    year:
+                      type: Property
+                      value: 2023
+                    portCallNumber:
+                      type: Property
+                      value: ESHUV202300123
+                    portCallRef:
+                      type: Relationship
+                      object: urn:mrn:eshuv:portcalls:activity:id:941
+                    berthRef:
+                      type: Relationship
+                      object: urn:mrn:eshuv:portcalls:berth:id:1234
+                    stopRank:
+                      type: Property
+                      value: 2
+                    operationRank:
+                      type: Property
+                      value: 1
+                    ets:
+                      type: Property
+                      value:
+                        '@type': date-time
+                        '@value': '2023-01-01T07:30:00'
+                    etc:
+                      type: Property
+                      value:
+                        '@type': date-time
+                        '@value': '2023-01-01T07:30:00'
+                    operationTypeCode:
+                      type: Property
+                      value: ZE
+                    productCode:
+                      type: Property
+                      value: Z41
+                    amount:
+                      type: Property
+                      value: 120
+                    measureUnit:
+                      type: Property
+                      value: TEU
+                    maxWeightPerUnit:
+                      type: Property
+                      value: 23.3
+                    terminal:
+                      type: Property
+                      value: Muelle Sur
+                    position:
+                      type: Property
+                      value: Segunda linea granel
+                    remarks:
+                      type: Property
+                      value: Delayed 1h
+                    manipulationMeansCode:
+                      type: Property
+                      value: '3'
+                    manipulationMeansNumber:
+                      type: Property
+                      value: 2
+                    stevedoreRef:
+                      type: Property
+                      value: '1234'
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.MarineTransport/master/context.jsonld
+components:
+  schemas:
+    Operation:
+      $ref: https://smart-data-models.github.io/dataModel.MarineTransport/Operation/model.yaml#/Operation

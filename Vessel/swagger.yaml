@@ -1,52 +1,241 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    Vessel: 
-      $ref: "https://smart-data-models.github.io/dataModel.MarineTransport/Vessel/model.yaml#/Vessel"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.MarineTransport/Vessel/swagger.yaml
 info:
-  description:  |
-    The data model is intended to provide information about vessels. It allows to represent the properties of each vessel: static and dynamic information
   title: Vessel
-  version: "0.1.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - Vessel
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.MarineTransport/Vessel/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.MarineTransport/Vessel/examples/example-normalized.jsonld"
+  description: 'The data model is intended to provide information about vessels. It allows to represent the properties of each vessel: static and dynamic information'
+  version: 0.1.1
+externalDocs:
+  description: Vessel data model
+  url: https://github.com/smart-data-models/dataModel.MarineTransport/tree/master/Vessel
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getVesselEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - Vessel
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/Vessel'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.MarineTransport/Vessel/examples/example.jsonld'
+                  value:
+                  - id: urn:mrn:amura:vessel:test
+                    type: Vessel
+                    location:
+                      type: Point
+                      coordinates:
+                      - -5.993307
+                      - 37.362882
+                    imo: 9863637
+                    mmsi: 210049000
+                    callSign: 5BPC5
+                    name: ELEANOR ROOSEVELT
+                    speedOverGround: 1
+                    courseOverGround: 1
+                    heading: 1
+                    rateOfTurn: 1
+                    createdAt: '2022-06-01T07:00:00.00Z'
+                    modifiedAt: '2022-06-01T07:00:00.00Z'
+                    observedAt: '2022-06-01T07:00:00.00Z'
+                    flagCode: CY
+                    vesselType: 1
+                    vesselSubType: 2
+                    grossTonnage: 12467
+                    beam: 7
+                    length: 32
+                    maximumDraught: 5
+                    deadweightTonnage: 8
+                    buildingAt: '2021-01-01T07:00:00.00Z'
+                    toBow: 3
+                    toStern: 20
+                    toPort: 17
+                    toStardboard: 4
+                    navigationStatus: 4
+                    airDraught: 4
+                    draught: 4
+                    photo: PHOTO URL
+                    ownerVessel: OWNER NAME
+                    manager: MANAGER NAME
+                    financialOwner: FINANCIAL OWNER NAME
+                    technicalManager: TECHNICAL MANAGER NAME
+                    dataProvider: AIS
+                    destinationPort: ESVLC
+                    previousPort: ESPMI
+                    estimatedTimeOfArrival: '2023-03-01T07:00:00.00Z'
+                    positionAccuracy: 0
+                    specialManeuverIndicator: 1
+                    '@context':
+                    - https://smart-data-models.github.io/dataModel.MarineTransport/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.MarineTransport/Vessel/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:mrn:amura:vessel:test
+                    type: Vessel
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - -5.993307
+                        - 37.362882
+                    imo:
+                      type: Property
+                      value: 9863637
+                    mmsi:
+                      type: Property
+                      value: 210049000
+                    callSign:
+                      type: Property
+                      value: 5BPC5
+                    name:
+                      type: Property
+                      value: ELEANOR ROOSEVELT
+                    speedOverGround:
+                      type: Property
+                      value: 1
+                    courseOverGround:
+                      type: Property
+                      value: 1
+                    heading:
+                      type: Property
+                      value: 1
+                    rateOfTurn:
+                      type: Property
+                      value: 1
+                    createdAt:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2022-06-01T07:00:00.00Z'
+                    modifiedAt:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2022-06-01T07:00:00.00Z'
+                    observedAt:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2022-06-01T07:00:00.00Z'
+                    flagCode:
+                      type: Property
+                      value: CY
+                    vesselType:
+                      type: Property
+                      value: 1
+                    vesselSubType:
+                      type: Property
+                      value: 2
+                    grossTonnage:
+                      type: Property
+                      value: 12467
+                    beam:
+                      type: Property
+                      value: 7
+                    length:
+                      type: Property
+                      value: 32
+                    maximumDraught:
+                      type: Property
+                      value: 5
+                    deadweightTonnage:
+                      type: Property
+                      value: 8
+                    buildingAt:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': 2021-01-01T07:00:00.00Z1
+                    toBow:
+                      type: Property
+                      value: 3
+                    toStern:
+                      type: Property
+                      value: 20
+                    toPort:
+                      type: Property
+                      value: 17
+                    toStardboard:
+                      type: Property
+                      value: 4
+                    navigationStatus:
+                      type: Property
+                      value: 4
+                    airDraught:
+                      type: Property
+                      value: 4
+                    draught:
+                      type: Property
+                      value: 4
+                    photo:
+                      type: Property
+                      value: URL PHOTO
+                    ownerVessel:
+                      type: Property
+                      value: OWNER NAME
+                    manager:
+                      type: Property
+                      value: MANAGER NAME
+                    financialOwner:
+                      type: Property
+                      value: FINANCIAL OWNER NAME
+                    technicalManager:
+                      type: Property
+                      value: TECHNICAL MANAGER NAME
+                    dataProvider:
+                      type: Property
+                      value: AIS
+                    destinationPort:
+                      type: Property
+                      value: ESVLC
+                    previousPort:
+                      type: Property
+                      value: ESPMI
+                    estimatedTimeOfArrival:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2023-03-01T07:00:00.00Z'
+                    positionAccuracy:
+                      type: Property
+                      value: 0
+                    specialManeuverIndicator:
+                      type: Property
+                      value: 1
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.MarineTransport/master/context.jsonld
+components:
+  schemas:
+    Vessel:
+      $ref: https://smart-data-models.github.io/dataModel.MarineTransport/Vessel/model.yaml#/Vessel

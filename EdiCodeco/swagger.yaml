@@ -1,52 +1,183 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    EdiCodeco: 
-      $ref: "https://smart-data-models.github.io/dataModel.MarineTransport/EdiCodeco/model.yaml#/EdiCodeco"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.MarineTransport/EdiCodeco/swagger.yaml
 info:
-  description:  |
-    A message by which a terminal, depot, etc. confirms that the containers specified have been delivered or picked up by the inland carrier (road, rail or barge). This message can also be used to report internal terminal container movements (excluding loading and discharging the vessel) and to report the change in status of container(s) without those containers having physically been moved. See [UN/EDIFACT - CODECO](https://service.unece.org/trade/untdid/d19a/trmd/codeco_c.htm)
   title: EdiCodeco
-  version: "0.1.0"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - EdiCodeco
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.MarineTransport/EdiCodeco/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.MarineTransport/EdiCodeco/examples/example-normalized.jsonld"
+  description: A message by which a terminal, depot, etc. confirms that the containers specified have been delivered or picked up by the inland carrier (road, rail or barge). This message can also be used to report internal terminal container movements (excluding loading and discharging the vessel) and to report the change in status of container(s) without those containers having physically been moved. See [UN/EDIFACT - CODECO](https://service.unece.org/trade/untdid/d19a/trmd/codeco_c.htm)
+  version: 0.1.0
+externalDocs:
+  description: EdiCodeco data model
+  url: https://github.com/smart-data-models/dataModel.MarineTransport/tree/master/EdiCodeco
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getEdiCodecoEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - EdiCodeco
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/EdiCodeco'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.MarineTransport/EdiCodeco/examples/example.jsonld'
+                  value:
+                  - id: urn:mrn:eshuv:edi-codeco:1625763902090
+                    type: EdiCodeco
+                    fileName: file name
+                    sentAt: '2023-08-11T14:50:00Z'
+                    travelReference: 110823110823CCHRIB
+                    ata: '2023-08-11T14:47:00Z'
+                    bookingCode: FUE110823
+                    containerCarrierIdentification: ALU
+                    containerClass: Export
+                    containerIdentification: TESI1120274
+                    containerIsoCode: Refrigerated tank
+                    containerSeal: '28103'
+                    containerWeight: 27000
+                    destinationTransportType: Vessel
+                    dischargingPort: ESFUE
+                    functionCode: Deletion
+                    isContainerEmpty: false
+                    loadingPort: ESHUV
+                    operationType: Port of entry
+                    originTransportType: Truck
+                    messageRaw: UNB+UNOA:1+ESHUV+PA+230811:1450+174749339'UNH+92218+CODECO:D:95B:UN:SMDG16'BGM+34++9'TDT+20+110823110823CCHRIB+1++ALU:172:166:ALUsios+++1111111:146::CHRISTIAN'RFF+ON:110823110823CCHRIB'NAD+CF+ALU:172:166'NAD+MS+ESSCT:160:ZZZ'EQD+CN+TESI1120274+4EG1:102:5++2+5'RFF+BN:FUE110823'RFF+ACA:FUE110823'DTM+7:202308111447:203'LOC+9+ESHUV:139:6'LOC+11+ESFUE:139:6'LOC+165+ESHUV:139:6+CONCHUV:TER:ZZZ'LOC+164+ESFUE:139:6'MEA+AAE+VGM+KGM:27000.0'SEL+88200+SH'TDT+1++3++:172:ZZZ+++993NGR:146'DTM+ACT:202308111447:203'NAD+CA+ALU:172:166'NAD+CF+ALU:172:166'CNT+16:1'UNT+000022+92218'UNZ+1+174749339'
+                    receiverIdentification: PA
+                    release: 95B
+                    senderIdentification: ESHUV
+                    truckLicenseCode: 993NGR
+                    messageVersion: D
+                    vesselCarrier: ALQ
+                    vesselImo: 1111111
+                    vesselName: CHRISTIAN
+                    vesselVoyage: 110823110823CCHRIB
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.MarineTransport/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.MarineTransport/EdiCodeco/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:mrn:eshuv:edi-codeco:1625763902090
+                    type: EdiCodeco
+                    fileName:
+                      type: Property
+                      value: file name
+                    sentAt:
+                      type: Property
+                      value:
+                        '@value': '2023-08-11T14:50:00Z'
+                        '@type': DateTime
+                    travelReference:
+                      type: Property
+                      value: 110823110823CCHRIB
+                    ata:
+                      type: Property
+                      value:
+                        '@value': '2023-08-11T14:47:00Z'
+                        '@type': DateTime
+                    bookingCode:
+                      type: Property
+                      value: FUE110823
+                    containerCarrierIdentification:
+                      type: Property
+                      value: ALU
+                    containerClass:
+                      type: Property
+                      value: Export
+                    containerIdentification:
+                      type: Property
+                      value: TESI1120274
+                    containerIsoCode:
+                      type: Property
+                      value: Refrigerated tank
+                    containerSeal:
+                      type: Property
+                      value: '28103'
+                    containerWeight:
+                      type: Property
+                      value: 27000
+                    destinationTransportType:
+                      type: Property
+                      value: Vessel
+                    dischargingPort:
+                      type: Property
+                      value: ESFUE
+                    functionCode:
+                      type: Property
+                      value: Deletion
+                    isContainerEmpty:
+                      type: Property
+                      value: false
+                    loadingPort:
+                      type: Property
+                      value: ESHUV
+                    operationType:
+                      type: Property
+                      value: Port of entry
+                    originTransportType:
+                      type: Property
+                      value: Truck
+                    messageRaw:
+                      type: Property
+                      value: UNB+UNOA:1+ESHUV+PA+230811:1450+174749339'UNH+92218+CODECO:D:95B:UN:SMDG16'BGM+34++9'TDT+20+110823110823CCHRIB+1++ALU:172:166:ALUsios+++1111111:146::CHRISTIAN'RFF+ON:110823110823CCHRIB'NAD+CF+ALU:172:166'NAD+MS+ESSCT:160:ZZZ'EQD+CN+TESI1120274+4EG1:102:5++2+5'RFF+BN:FUE110823'RFF+ACA:FUE110823'DTM+7:202308111447:203'LOC+9+ESHUV:139:6'LOC+11+ESFUE:139:6'LOC+165+ESHUV:139:6+CONCHUV:TER:ZZZ'LOC+164+ESFUE:139:6'MEA+AAE+VGM+KGM:27000.0'SEL+88200+SH'TDT+1++3++:172:ZZZ+++993NGR:146'DTM+ACT:202308111447:203'NAD+CA+ALU:172:166'NAD+CF+ALU:172:166'CNT+16:1'UNT+000022+92218'UNZ+1+174749339'
+                    receiverIdentification:
+                      type: Property
+                      value: PA
+                    release:
+                      type: Property
+                      value: 95B
+                    senderIdentification:
+                      type: Property
+                      value: ESHUV
+                    truckLicenseCode:
+                      type: Property
+                      value: 993NGR
+                    messageVersion:
+                      type: Property
+                      value: D
+                    vesselCarrier:
+                      type: Property
+                      value: ALQ
+                    vesselImo:
+                      type: Property
+                      value: 1111111
+                    vesselName:
+                      type: Property
+                      value: Name
+                    vesselVoyage:
+                      type: Property
+                      value: 110823110823CCHRIB
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.MarineTransport/master/context.jsonld
+components:
+  schemas:
+    EdiCodeco:
+      $ref: https://smart-data-models.github.io/dataModel.MarineTransport/EdiCodeco/model.yaml#/EdiCodeco

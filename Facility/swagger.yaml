@@ -1,52 +1,167 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-#
-
-
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.MarineTransport/Facility/swagger.yaml
+info:
+  title: Facility
+  description: This data model describes a facility in a port, which may include berths, terminals, or other port infrastructure.
+  version: 0.0.1
+externalDocs:
+  description: Facility data model
+  url: https://github.com/smart-data-models/dataModel.MarineTransport/tree/master/Facility
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getFacilityEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - Facility
+      responses:
+        '200':
+          description: OK
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/Facility'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.MarineTransport/Facility/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Facility:urn:mrn:eshuv:facilities:facility:code:20
+                    type: Facility
+                    portCode: ESVLC
+                    facilityName: Levante pesquero
+                    facilityCode: '0011'
+                    facilityType: BERTH
+                    terminal: Levante
+                    terminalRef: urn:mrn:eshuv:infrastructure:terminal:code:20
+                    planningGroup: Levante
+                    navigationSector: CINT
+                    minimumProbe: 2.4
+                    minimumProbeDate: '2024-12-01T00:00:00'
+                    displacement: 103500.0
+                    latitude: 37.25229
+                    longitude: -6.958843
+                    deadweight: 35000.0
+                    maxDraught: 4.0
+                    maxLoa: 240.0
+                    maxBeam: 36.5
+                    remarks: Levante pesquero
+                    firstBollard: 1
+                    lastBollard: 34
+                    closed: false
+                    bollardCodes:
+                    - '1'
+                    - '2'
+                    - '3'
+                    - '4'
+                    - '5'
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Ports/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.MarineTransport/Facility/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Facility:urn:mrn:eshuv:facilities:facility:code:20
+                    type: Facility
+                    portCode:
+                      type: Property
+                      value: ESVLC
+                    facilityName:
+                      type: Property
+                      value: Levante pesquero
+                    facilityCode:
+                      type: Property
+                      value: '0011'
+                    facilityType:
+                      type: Property
+                      value: BERTH
+                    terminal:
+                      type: Property
+                      value: Levante
+                    terminalRef:
+                      type: Property
+                      value: urn:mrn:eshuv:infrastructure:terminal:code:20
+                    planningGroup:
+                      type: Property
+                      value: Levante
+                    navigationSector:
+                      type: Property
+                      value: CINT
+                    minimumProbe:
+                      type: Property
+                      value: 2.4
+                    minimumProbeDate:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2024-12-01T00:00:00'
+                    displacement:
+                      type: Property
+                      value: 103500.0
+                    latitude:
+                      type: Property
+                      value: 37.25229
+                    longitude:
+                      type: Property
+                      value: -6.958843
+                    deadweight:
+                      type: Property
+                      value: 35000.0
+                    maxDraught:
+                      type: Property
+                      value: 4.0
+                    maxLoa:
+                      type: Property
+                      value: 240.0
+                    maxBeam:
+                      type: Property
+                      value: 36.5
+                    remarks:
+                      type: Property
+                      value: Levante pesquero
+                    firstBollard:
+                      type: Property
+                      value: 1
+                    lastBollard:
+                      type: Property
+                      value: 34
+                    closed:
+                      type: Property
+                      value: false
+                    bollardCodes:
+                      type: Property
+                      value:
+                      - '1'
+                      - '2'
+                      - '3'
+                      - '4'
+                      - '5'
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Ports/master/context.jsonld
 components:
   schemas:
     Facility:
-      $ref: "https://smart-data-models.github.io/dataModel.MarineTransport/Facility/model.yaml#Facility"
-info:
-  description: |
-    This data model describes a facility in a port, which may include berths, terminals, or other port infrastructure.
-  title: Facility
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - Facility
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.MarineTransport/Facility/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.MarineTransport/Facility/examples/example-normalized.jsonld"
-          description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+      $ref: https://smart-data-models.github.io/dataModel.MarineTransport/Facility/model.yaml#/Facility

@@ -1,52 +1,91 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-#
-
-
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.MarineTransport/Terminal/swagger.yaml
+info:
+  title: Terminal
+  description: This data model describes a terminal in a port as a join of facilities and ground, which can be used for various maritime operations.
+  version: 0.0.1
+externalDocs:
+  description: Terminal data model
+  url: https://github.com/smart-data-models/dataModel.MarineTransport/tree/master/Terminal
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getTerminalEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - Terminal
+      responses:
+        '200':
+          description: OK
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/Terminal'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.MarineTransport/Terminal/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Terminal:urn:mrn:eshuv:facilities:terminal:id:20
+                    type: Terminal
+                    mrn: urn:mrn:eshuv:facilities:terminal:id:20
+                    portCode: ESVLC
+                    terminal: Levante Pesquero
+                    code: LEV
+                    remarks: Fishing terminal
+                    tafTsiLocationCode: XXXxxxx TAF-TSI label localizacion secundaria de la terminal
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Ports/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.MarineTransport/Terminal/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Terminal:urn:mrn:eshuv:facilities:terminal:id:20
+                    type: Terminal
+                    mrn:
+                      type: Property
+                      value: urn:mrn:eshuv:facilities:terminal:id:20
+                    portCode:
+                      type: Property
+                      value: ESVLC
+                    terminal:
+                      type: Property
+                      value: Levante Pesquero
+                    code:
+                      type: Property
+                      value: LEV
+                    remarks:
+                      type: Property
+                      value: Fishing terminal
+                    tafTsiLocationCode:
+                      type: Property
+                      value: XXXxxxx TAF-TSI label localizacion secundaria de la terminal
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Ports/master/context.jsonld
 components:
   schemas:
     Terminal:
-      $ref: "https://smart-data-models.github.io/dataModel.MarineTransport/Terminal/model.yaml#Terminal"
-info:
-  description: |
-    This data model describes a terminal in a port as a join of facilities and ground, which can be used for various maritime operations.
-  title: Terminal
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - Terminal
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.MarineTransport/Terminal/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.MarineTransport/Terminal/examples/example-normalized.jsonld"
-          description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+      $ref: https://smart-data-models.github.io/dataModel.MarineTransport/Terminal/model.yaml#/Terminal

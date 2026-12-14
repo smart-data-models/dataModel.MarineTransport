@@ -1,52 +1,189 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    MasterVessel: 
-      $ref: "https://smart-data-models.github.io/dataModel.MarineTransport/MasterVessel/model.yaml#/MasterVessel"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.MarineTransport/MasterVessel/swagger.yaml
 info:
-  description:  |
-    The data model is intended to provide information about vessels. It allows to represent the properties of each vessel: static and dynamic information
   title: MasterVessel
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - MasterVessel
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.MarineTransport/MasterVessel/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.MarineTransport/MasterVessel/examples/example-normalized.jsonld"
+  description: 'The data model is intended to provide information about vessels. It allows to represent the properties of each vessel: static and dynamic information'
+  version: 0.0.1
+externalDocs:
+  description: MasterVessel data model
+  url: https://github.com/smart-data-models/dataModel.MarineTransport/tree/master/MasterVessel
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getMasterVesselEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - MasterVessel
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/MasterVessel'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.MarineTransport/MasterVessel/examples/example.jsonld'
+                  value:
+                  - id: urn:mrn:eshuv:portcalls:mastervessel:id:1234
+                    type: MasterVessel
+                    vesselName: ELEANOR R.
+                    imo: 9863637
+                    mmsi: 210049000
+                    callSign: 5BPC3
+                    flagCode: CY
+                    vesselType: 1
+                    vesselSubType: 2
+                    vesselClass: BO
+                    gt: 12467
+                    beam: 7
+                    loa: 132.22
+                    sleeve: 25.51
+                    maxDraught: 5.61
+                    dwt: 8.1
+                    buildDate: '2023-06-01'
+                    toBow: 3
+                    toStern: 20
+                    toPort: 17
+                    toStardboard: 4
+                    photo: https://acme.com/photos/9863637
+                    owner:
+                    - urn:ngsi-ld:Acme-OWNER-NAME
+                    vesselOwner: Acme OWNER NAME
+                    manager: Acme MANAGER NAME
+                    financialOwner: 'Acme FINANCIAL '
+                    technicalManager: Acme TECHNICAL MANAGER
+                    dataProvider: AIS
+                    maxLoadVehicle: 120
+                    maxPassenger: 0
+                    maxVehicle: 16
+                    minNumOfCrew: 12
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Ports/refs/heads/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.MarineTransport/MasterVessel/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:mrn:eshuv:portcalls:mastervessel:id:1234
+                    type: MasterVessel
+                    vesselName:
+                      type: Property
+                      value: ELEANOR R.
+                    imo:
+                      type: Property
+                      value: 9863637
+                    mmsi:
+                      type: Property
+                      value: 210049000
+                    callSign:
+                      type: Property
+                      value: 5BPC3
+                    flagCode:
+                      type: Property
+                      value: CY
+                    vesselType:
+                      type: Property
+                      value: true
+                    vesselSubType:
+                      type: Property
+                      value: 2
+                    vesselClass:
+                      type: Property
+                      value: BO
+                    gt:
+                      type: Property
+                      value: 12467
+                    beam:
+                      type: Property
+                      value: 7
+                    loa:
+                      type: Property
+                      value: 132.22
+                    sleeve:
+                      type: Property
+                      value: 25.51
+                    maxDraught:
+                      type: Property
+                      value: 5.61
+                    dwt:
+                      type: Property
+                      value: 8.1
+                    buildDate:
+                      type: Property
+                      value:
+                        '@type': date-time
+                        value: '2023-06-01'
+                    toBow:
+                      type: Property
+                      value: 3
+                    toStern:
+                      type: Property
+                      value: 20
+                    toPort:
+                      type: Property
+                      value: 17
+                    toStardboard:
+                      type: Property
+                      value: 4
+                    photo:
+                      type: Property
+                      value: https://acme.com/photos/9863637
+                    owner:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:Acme-OWNER-NAME
+                    vesselOwner:
+                      type: Property
+                      value: Acme OWNER NAME
+                    manager:
+                      type: Property
+                      value: Acme MANAGER NAME
+                    financialOwner:
+                      type: Property
+                      value: 'Acme FINANCIAL '
+                    technicalManager:
+                      type: Property
+                      value: Acme TECHNICAL MANAGER
+                    dataProvider:
+                      type: Property
+                      value: AIS
+                    maxLoadVehicle:
+                      type: Property
+                      value: 120
+                    maxPassenger:
+                      type: Property
+                      value: false
+                    maxVehicle:
+                      type: Property
+                      value: 16
+                    minNumOfCrew:
+                      type: Property
+                      value: 12
+components:
+  schemas:
+    MasterVessel:
+      $ref: https://smart-data-models.github.io/dataModel.MarineTransport/MasterVessel/model.yaml#/MasterVessel
