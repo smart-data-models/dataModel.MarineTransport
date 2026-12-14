@@ -8,7 +8,7 @@ This data model describes a bollard in a port facility, used for mooring vessels
 
 ### Specification
 
-Link to the [interactive specification](https://swagger.lab.fiware.org/?url=https://smart-data-models.github.io/dataModel.MarineTransport/Bollard/swagger.yaml)
+Link to the [interactive specification](https://smart-data-models.github.io/data-models/swagger-viewer/?url=https://smart-data-models.github.io/dataModel.MarineTransport/Bollard/swagger.yaml)
 
 ### Examples
 

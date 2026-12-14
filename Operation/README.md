@@ -7,7 +7,7 @@ Version: 0.0.1
 This data model is intended to provide information about commercial operations made in a stop of a ship during a PortCall (Berth entity). An Operation is defined as the activities related to commercial operations that take in place during the berth. Each Operation has an entity and some operations can be made in the same berth (docked or anchorage), and are distinguished by its sequence number on time (operationRank)
 ### Specification
 
-Link to the [interactive specification](https://swagger.lab.fiware.org/?url=https://smart-data-models.github.io/dataModel.MarineTransport/Operation/swagger.yaml)
+Link to the [interactive specification](https://smart-data-models.github.io/data-models/swagger-viewer/?url=https://smart-data-models.github.io/dataModel.MarineTransport/Operation/swagger.yaml)
 
 Link to the [specification](https://github.com/smart-data-models/dataModel.MarineTransport/blob/master/Operation/doc/spec.md)
 

@@ -7,7 +7,7 @@ Version: 0.0.1
 The data model is intended to provide information about Port Authorities
 ### Specification
 
-Link to the [interactive specification](https://swagger.lab.fiware.org/?url=https://smart-data-models.github.io/dataModel.MarineTransport/PortAuthority/swagger.yaml)
+Link to the [interactive specification](https://smart-data-models.github.io/data-models/swagger-viewer/?url=https://smart-data-models.github.io/dataModel.MarineTransport/PortAuthority/swagger.yaml)
 
 Link to the [specification](https://github.com/smart-data-models/dataModel.MarineTransport/blob/master/PortAuthority/doc/spec.md)
 

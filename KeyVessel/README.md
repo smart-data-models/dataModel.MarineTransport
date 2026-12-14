@@ -8,7 +8,7 @@ The data model is intended to provide information about key vessels that a port 
 
 ### Specification
 
-Link to the [interactive specification](https://swagger.lab.fiware.org/?url=https://smart-data-models.github.io/dataModel.MarineTransport/KeyVessel/swagger.yaml)
+Link to the [interactive specification](https://smart-data-models.github.io/data-models/swagger-viewer/?url=https://smart-data-models.github.io/dataModel.MarineTransport/KeyVessel/swagger.yaml)
 
 ### Examples
 
