@@ -1,4 +1,3 @@
----
  
 <!-- 10-Header --> 
  
@@ -773,5 +772,3 @@ KeyVessel:
  
  
 [Smart Data Models](https://smartdatamodels.org) +++ [Contribution Manual](https://bit.ly/contribution_manual) +++ [About](https://bit.ly/Introduction_SDM)<!-- /97-LastFooter --> 
- 
----

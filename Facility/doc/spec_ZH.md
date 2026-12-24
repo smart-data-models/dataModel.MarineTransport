@@ -1,5 +1,3 @@
----
-BEGIN 文档 ---
 <!-- 10-Header -->  
  
 [![Smart Data Models](https://smartdatamodels.org/wp-content/uploads/2022/01/SmartDataModels_logo.png "Logo")](https://smartdatamodels.org)  
@@ -932,5 +930,3 @@ Facility:
 ---  
  
 [Smart Data Models](https://smartdatamodels.org) +++ [Contribution Manual](https://bit.ly/contribution_manual) +++ [About](https://bit.ly/Introduction_SDM)<!-- /97-LastFooter -->  
- 
---- END 文档 ---
