@@ -1,7 +1,5 @@
 # dataModel.MarineTransport
 
-
-
 ### List of data models
 
 The following entity types are available:
@@ -35,14 +33,25 @@ The following entity types are available:
 
 - [PortCall](https://github.com/smart-data-models/dataModel.MarineTransport/blob/master/PortCall/README.md). This data model is intended to provide information about PortCalls (the visit of a ship to a port). It allows to represent the properties of each PortCall, including the visiting Vessel (partially loaded and referenced to Vessel entity for more info). On each attribute references related to elements of other well known standards are included. The data model is intended to provide the basic information about a PortCall, that is, the data relative to the arrival and the departure of the ship from the port, but not intermediate activities (berthing, operations, ...) that are defined in other linked entities (Berth, Operation, ...)
 
+- [PortCallEvent](https://github.com/smart-data-models/dataModel.MarineTransport/blob/master/PortCallEvent/README.md). The data model is intended to provide information the events during the PortCall as defined by the international task force Port Call Optimization https://portcalloptimization.org/. It allows to represent almost all events that occur during a PortCall in a simple way. For each event, a context information can be added to inform of simple facts of the event, but the events must have public information only because they are created to improve the works of port community and each event will be sent to all stakeholders. Suggested format: urn:mrn:<oid>:portcalls:portcallevent:id:9999 x. 
+
 - [Terminal](https://github.com/smart-data-models/dataModel.MarineTransport/blob/master/Terminal/README.md). This data model describes a terminal in a port as a join of facilities and ground, which can be used for various maritime operations.
 
 - [TrackedManeuver](https://github.com/smart-data-models/dataModel.MarineTransport/blob/master/TrackedManeuver/README.md). TrackedManoeuvre entity coming from Tracked (Operation Tracking System). Tracked maneuver. The entityId follows the pattern mrn:urn:eshuv:pdph:Tracked:type:attr:value, where type=Manoeuvre and attr=manoeuvreCode
 
 - [Vessel](https://github.com/smart-data-models/dataModel.MarineTransport/blob/master/Vessel/README.md). The data model is intended to provide information about vessels. It allows to represent the properties of each vessel: static and dynamic information
 
+
+
 ### Contributors
-[Link](https://github.com/smart-data-models/dataModel.MarineTransport/blob/master/CONTRIBUTORS.yaml) to the 16 current contributors.
+[Link](https://github.com/smart-data-models/dataModel.MarineTransport/blob/master/CONTRIBUTORS.yaml) to the 16 current contributors of the data models of this Subject.
+
 
 ### Contribution
-You can raise an [issue](https://github.com/smart-data-models/dataModel.MarineTransport/issues) or submit your [PR](https://github.com/smart-data-models/dataModel.MarineTransport/pulls) on existing data models.
+You can raise an [issue](https://github.com/smart-data-models/dataModel.MarineTransport/issues) or submit your [PR](https://github.com/smart-data-models/dataModel.MarineTransport/pulls) on existing data models
+
+### Stay up to date
+
+Get the latest updates on the data models on [smartdatamodels.org](https://smartdatamodels.org).
+
+Subscribe to the [newsletter](https://smartdatamodels.org/index.php/subscriptions-page/) to receive the updates by email.

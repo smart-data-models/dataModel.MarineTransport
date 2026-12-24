@@ -1,5 +1,5 @@
 [![Smart Data Models](https://smartdatamodels.org/wp-content/uploads/2022/01/SmartDataModels_logo.png "Logo")](https://smartdatamodels.org)
-# Berth
+# Berth
 Version: 0.0.1
 
 ## Description 
@@ -12,6 +12,20 @@ data model mapped from ERA ontology https://data-interop.era.europa.eu/era-vocab
 Link to the [interactive specification](https://smart-data-models.github.io/data-models/swagger-viewer/?url=https://smart-data-models.github.io/dataModel.MarineTransport/Berth/swagger.yaml)
 
 Link to the [specification](https://github.com/smart-data-models/dataModel.MarineTransport/blob/master/Berth/doc/spec.md)
+
+Enlace a la [Especificación en español](https://github.com/smart-data-models/dataModel.MarineTransport/blob/master/Berth/doc/spec_ES.md)
+
+Lien vers le [spécification en français](https://github.com/smart-data-models/dataModel.MarineTransport/blob/master/Berth/doc/spec_FR.md)
+
+Link zur [deutschen Spezifikation](https://github.com/smart-data-models/dataModel.MarineTransport/blob/master/Berth/doc/spec_DE.md)
+
+Link alla [specifica](https://github.com/smart-data-models/dataModel.MarineTransport/blob/master/Berth/doc/spec_IT.md)
+
+[仕様へのリンク](https://github.com/smart-data-models/dataModel.MarineTransport/blob/master/Berth/doc/spec_JA.md)
+
+[链接到规范](https://github.com/smart-data-models/dataModel.MarineTransport/blob/master/Berth/doc/spec_ZH.md)
+
+[사양 링크](https://github.com/smart-data-models/dataModel.MarineTransport/blob/master/Berth/doc/spec_KO.md)
 ### Examples
 
 Link to the [example](https://smart-data-models.github.io/dataModel.MarineTransport/Berth/examples/example.json) (keyvalues) for NGSI v2
@@ -46,3 +60,9 @@ Link to the [PostgreSQL schema](https://github.com/smart-data-models/dataModel.M
  If you wish to develop your own data model you can start from [contribution manual](https://bit.ly/contribution_manual). Several services have been developed to help with: 
  - [Test data model repository](https://smartdatamodels.org/index.php/data-models-contribution-api/) including the schema and example payloads, etc
  - [Generate PostgreSQL schema](https://smartdatamodels.org/index.php/sql-service/) to help create a table, create type, etc
+
+### Stay up to date
+
+Get the latest updates on the data models on [smartdatamodels.org](https://smartdatamodels.org).
+
+Subscribe to the [newsletter](https://smartdatamodels.org/index.php/subscriptions-page/) to receive the updates by email.
