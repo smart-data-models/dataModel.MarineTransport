@@ -1,4 +1,3 @@
----
  Entity: TrackedManeuver  
 =======================
 <!-- /10-Header -->
